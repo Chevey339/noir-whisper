@@ -1,0 +1,12 @@
+# Godot 4+ generated folder
+.godot/
+
+# Android build
+/android/
+
+# Editor export credentials
+export_credentials.cfg
+
+# OS
+.DS_Store
+Thumbs.db
