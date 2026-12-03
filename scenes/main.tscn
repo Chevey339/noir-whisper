@@ -1,0 +1,337 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" uid="uid://bu35xbw81ghqg" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://b1g751lttips7" path="res://scripts/npc.gd" id="2_npc"]
+[ext_resource type="Script" uid="uid://cgfarexuubcms" path="res://scripts/dialogue_box.gd" id="3_dialogue"]
+[ext_resource type="Script" uid="uid://doxhons2vgw7m" path="res://scripts/llm_client.gd" id="4_llm"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(16, 360)
+
+[sub_resource type="RectangleShape2D" id="Shape_bar"]
+size = Vector2(268, 48)
+
+[sub_resource type="RectangleShape2D" id="Shape_table"]
+size = Vector2(52, 32)
+
+[sub_resource type="RectangleShape2D" id="Shape_player"]
+size = Vector2(12, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_npc_body"]
+size = Vector2(14, 22)
+
+[sub_resource type="CircleShape2D" id="Shape_npc_range"]
+radius = 36.0
+
+[node name="Main" type="Node2D"]
+
+[node name="Room" type="Node2D" parent="."]
+
+[node name="Floor" type="Polygon2D" parent="Room"]
+color = Color(0.27, 0.18, 0.13, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Floorboards" type="Polygon2D" parent="Room"]
+color = Color(0.23, 0.15, 0.11, 1)
+polygon = PackedVector2Array(0, 48, 640, 48, 640, 52, 0, 52)
+
+[node name="Floorboards2" type="Polygon2D" parent="Room"]
+color = Color(0.23, 0.15, 0.11, 1)
+polygon = PackedVector2Array(0, 112, 640, 112, 640, 116, 0, 116)
+
+[node name="Floorboards3" type="Polygon2D" parent="Room"]
+color = Color(0.23, 0.15, 0.11, 1)
+polygon = PackedVector2Array(0, 176, 640, 176, 640, 180, 0, 180)
+
+[node name="Floorboards4" type="Polygon2D" parent="Room"]
+color = Color(0.23, 0.15, 0.11, 1)
+polygon = PackedVector2Array(0, 240, 640, 240, 640, 244, 0, 244)
+
+[node name="Floorboards5" type="Polygon2D" parent="Room"]
+color = Color(0.23, 0.15, 0.11, 1)
+polygon = PackedVector2Array(0, 304, 640, 304, 640, 308, 0, 308)
+
+[node name="Rug" type="Polygon2D" parent="Room"]
+color = Color(0.38, 0.12, 0.12, 1)
+polygon = PackedVector2Array(150, 160, 390, 160, 390, 300, 150, 300)
+
+[node name="RugInner" type="Polygon2D" parent="Room"]
+color = Color(0.48, 0.2, 0.16, 1)
+polygon = PackedVector2Array(166, 176, 374, 176, 374, 284, 166, 284)
+
+[node name="BackWall" type="Polygon2D" parent="Room"]
+color = Color(0.18, 0.12, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 56, 0, 56)
+
+[node name="Wainscot" type="Polygon2D" parent="Room"]
+color = Color(0.14, 0.09, 0.07, 1)
+polygon = PackedVector2Array(0, 40, 640, 40, 640, 56, 0, 56)
+
+[node name="Fireplace" type="Polygon2D" parent="Room"]
+color = Color(0.2, 0.16, 0.14, 1)
+polygon = PackedVector2Array(48, 8, 148, 8, 148, 56, 48, 56)
+
+[node name="Hearth" type="Polygon2D" parent="Room"]
+color = Color(0.08, 0.06, 0.05, 1)
+polygon = PackedVector2Array(64, 24, 132, 24, 132, 56, 64, 56)
+
+[node name="Fire" type="Polygon2D" parent="Room"]
+color = Color(0.85, 0.38, 0.1, 1)
+polygon = PackedVector2Array(80, 48, 88, 32, 96, 44, 104, 28, 116, 48, 80, 48)
+
+[node name="Ember" type="Polygon2D" parent="Room"]
+color = Color(0.95, 0.72, 0.2, 1)
+polygon = PackedVector2Array(90, 50, 96, 36, 108, 50)
+
+[node name="Window" type="Polygon2D" parent="Room"]
+color = Color(0.12, 0.16, 0.2, 1)
+polygon = PackedVector2Array(220, 8, 300, 8, 300, 40, 220, 40)
+
+[node name="WindowCrossH" type="Polygon2D" parent="Room"]
+color = Color(0.35, 0.24, 0.16, 1)
+polygon = PackedVector2Array(220, 22, 300, 22, 300, 26, 220, 26)
+
+[node name="WindowCrossV" type="Polygon2D" parent="Room"]
+color = Color(0.35, 0.24, 0.16, 1)
+polygon = PackedVector2Array(258, 8, 262, 8, 262, 40, 258, 40)
+
+[node name="Night" type="Polygon2D" parent="Room"]
+color = Color(0.08, 0.12, 0.22, 1)
+polygon = PackedVector2Array(224, 10, 256, 10, 256, 22, 224, 22)
+
+[node name="Night2" type="Polygon2D" parent="Room"]
+color = Color(0.08, 0.12, 0.22, 1)
+polygon = PackedVector2Array(264, 10, 296, 10, 296, 22, 264, 22)
+
+[node name="Sign" type="Polygon2D" parent="Room"]
+color = Color(0.12, 0.08, 0.06, 1)
+polygon = PackedVector2Array(16, 8, 40, 8, 40, 48, 16, 48)
+
+[node name="Door" type="Polygon2D" parent="Room"]
+color = Color(0.16, 0.1, 0.07, 1)
+polygon = PackedVector2Array(40, 320, 96, 320, 96, 360, 40, 360)
+
+[node name="DoorKnob" type="Polygon2D" parent="Room"]
+color = Color(0.72, 0.58, 0.22, 1)
+polygon = PackedVector2Array(84, 338, 90, 338, 90, 344, 84, 344)
+
+[node name="Bar" type="Polygon2D" parent="Room"]
+color = Color(0.28, 0.16, 0.1, 1)
+polygon = PackedVector2Array(360, 60, 628, 60, 628, 108, 360, 108)
+
+[node name="BarTop" type="Polygon2D" parent="Room"]
+color = Color(0.4, 0.24, 0.14, 1)
+polygon = PackedVector2Array(360, 60, 628, 60, 628, 72, 360, 72)
+
+[node name="Bottle1" type="Polygon2D" parent="Room"]
+color = Color(0.2, 0.35, 0.22, 1)
+polygon = PackedVector2Array(380, 36, 390, 36, 390, 60, 380, 60)
+
+[node name="Bottle2" type="Polygon2D" parent="Room"]
+color = Color(0.4, 0.12, 0.12, 1)
+polygon = PackedVector2Array(400, 32, 410, 32, 410, 60, 400, 60)
+
+[node name="Bottle3" type="Polygon2D" parent="Room"]
+color = Color(0.55, 0.45, 0.2, 1)
+polygon = PackedVector2Array(420, 38, 428, 38, 428, 60, 420, 60)
+
+[node name="Table1" type="Polygon2D" parent="Room"]
+color = Color(0.32, 0.2, 0.12, 1)
+polygon = PackedVector2Array(70, 200, 122, 200, 122, 232, 70, 232)
+
+[node name="Table2" type="Polygon2D" parent="Room"]
+color = Color(0.32, 0.2, 0.12, 1)
+polygon = PackedVector2Array(230, 268, 282, 268, 282, 300, 230, 300)
+
+[node name="Chair1" type="Polygon2D" parent="Room"]
+color = Color(0.22, 0.14, 0.09, 1)
+polygon = PackedVector2Array(80, 232, 100, 232, 100, 250, 80, 250)
+
+[node name="Chair2" type="Polygon2D" parent="Room"]
+color = Color(0.22, 0.14, 0.09, 1)
+polygon = PackedVector2Array(242, 300, 262, 300, 262, 318, 242, 318)
+
+[node name="Walls" type="StaticBody2D" parent="Room"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(320, 8)
+shape = SubResource("Shape_wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(320, 352)
+shape = SubResource("Shape_wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(8, 180)
+shape = SubResource("Shape_wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(632, 180)
+shape = SubResource("Shape_wall_v")
+
+[node name="BarCollision" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(494, 84)
+shape = SubResource("Shape_bar")
+
+[node name="Table1Collision" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(96, 216)
+shape = SubResource("Shape_table")
+
+[node name="Table2Collision" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(256, 284)
+shape = SubResource("Shape_table")
+
+[node name="Title" type="Label" parent="Room"]
+offset_left = 330.0
+offset_top = 12.0
+offset_right = 620.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.72, 0.58, 0.32, 1)
+theme_override_font_sizes/font_size = 11
+text = "The Gilded Hearth Inn"
+horizontal_alignment = 2
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(160, 210)
+motion_mode = 1
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_player")
+
+[node name="Coat" type="Polygon2D" parent="Player"]
+color = Color(0.14, 0.16, 0.24, 1)
+polygon = PackedVector2Array(-6, -4, 6, -4, 7, 10, -7, 10)
+
+[node name="Collar" type="Polygon2D" parent="Player"]
+color = Color(0.1, 0.11, 0.16, 1)
+polygon = PackedVector2Array(-5, -4, 5, -4, 3, 0, -3, 0)
+
+[node name="Head" type="Polygon2D" parent="Player"]
+color = Color(0.76, 0.62, 0.5, 1)
+polygon = PackedVector2Array(-4, -10, 4, -10, 4, -3, -4, -3)
+
+[node name="Hat" type="Polygon2D" parent="Player"]
+color = Color(0.08, 0.08, 0.1, 1)
+polygon = PackedVector2Array(-7, -10, 7, -10, 6, -13, -6, -13)
+
+[node name="HatBrim" type="Polygon2D" parent="Player"]
+color = Color(0.08, 0.08, 0.1, 1)
+polygon = PackedVector2Array(-8, -9, 8, -9, 8, -11, -8, -11)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 0)
+shape = SubResource("Shape_player")
+
+[node name="NPC" type="Area2D" parent="."]
+position = Vector2(430, 150)
+collision_layer = 2
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("2_npc")
+
+[node name="Dress" type="Polygon2D" parent="NPC"]
+color = Color(0.42, 0.14, 0.16, 1)
+polygon = PackedVector2Array(-7, -2, 7, -2, 8, 11, -8, 11)
+
+[node name="Apron" type="Polygon2D" parent="NPC"]
+color = Color(0.82, 0.76, 0.62, 1)
+polygon = PackedVector2Array(-4, 0, 4, 0, 5, 11, -5, 11)
+
+[node name="Head" type="Polygon2D" parent="NPC"]
+color = Color(0.8, 0.64, 0.52, 1)
+polygon = PackedVector2Array(-4, -11, 4, -11, 4, -2, -4, -2)
+
+[node name="Hair" type="Polygon2D" parent="NPC"]
+color = Color(0.35, 0.18, 0.1, 1)
+polygon = PackedVector2Array(-5, -14, 5, -14, 6, -6, 4, -8, -4, -8, -6, -6)
+
+[node name="Range" type="CollisionShape2D" parent="NPC"]
+shape = SubResource("Shape_npc_range")
+
+[node name="BodyBlocker" type="StaticBody2D" parent="NPC"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC/BodyBlocker"]
+shape = SubResource("Shape_npc_body")
+
+[node name="NameTag" type="Label" parent="NPC"]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(0.9, 0.82, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+text = "Mabel"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="NPC"]
+offset_left = -40.0
+offset_top = -46.0
+offset_right = 40.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(0.95, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "E to talk"
+horizontal_alignment = 1
+
+[node name="DialogueBox" type="CanvasLayer" parent="."]
+layer = 10
+script = ExtResource("3_dialogue")
+
+[node name="Panel" type="ColorRect" parent="DialogueBox"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -148.0
+offset_right = -16.0
+offset_bottom = -10.0
+color = Color(0.07, 0.06, 0.09, 0.96)
+
+[node name="NameLabel" type="Label" parent="DialogueBox/Panel"]
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 598.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.91, 0.78, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "Name"
+
+[node name="TextLabel" type="Label" parent="DialogueBox/Panel"]
+offset_left = 10.0
+offset_top = 26.0
+offset_right = 598.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.9, 0.88, 0.84, 1)
+theme_override_font_sizes/font_size = 12
+text = "What would you like to ask?"
+autowrap_mode = 3
+
+[node name="Question" type="LineEdit" parent="DialogueBox/Panel"]
+offset_left = 10.0
+offset_top = 92.0
+offset_right = 598.0
+offset_bottom = 118.0
+theme_override_font_sizes/font_size = 12
+placeholder_text = "Type a question..."
+caret_blink = true
+
+[node name="Hint" type="Label" parent="DialogueBox/Panel"]
+offset_left = 10.0
+offset_top = 120.0
+offset_right = 598.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.55, 0.5, 0.45, 1)
+theme_override_font_sizes/font_size = 10
+text = "Enter to ask  ·  Esc to close"
+
+[node name="LLMClient" type="Node" parent="DialogueBox"]
+script = ExtResource("4_llm")
